@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | `create-agentsmd` | repository の根拠、コマンド、階層別の適用範囲を確認し、`AGENTS.md`を作成・改善・監査します。 | `skills/create-agentsmd/` |
 | `feature-dev` | 非自明な機能開発を、調査、設計比較、実装、検証、要約まで一貫して進めます。 | `skills/feature-dev/` |
-| `frontend-design-brief` | frontend の設計方向を整理し、新規画面や大きな構成変更ではワイヤーフレームを確認してから実装へ進みます。 | `skills/frontend-design-brief/` |
+| `frontend-design-brief` | frontend の設計方向を整理し、新規画面や大きな構成変更ではワイヤーフレームを示してから、返事を待たずに実装へ進みます。 | `skills/frontend-design-brief/` |
 | `implementation-researcher` | 実装前に built-in API、既存依存、新規 library、自作実装のリスクを比較して方針を決めます。 | `skills/implementation-researcher/` |
 | `why-before-build` | personal project で機能追加前に、本当に作るべきか、最小範囲は何かを検討します。 | `skills/why-before-build/` |
 | `personal-dev-knowledge` | AIを活用した個人開発の判断・理由・結果を固定の知識フォルダへ保存し、検索して再利用します。 | `skills/personal-dev-knowledge/` |
@@ -49,7 +49,7 @@
 - **目的**: frontend のデザイン意図、UI 制約、既存 design system との整合を先に固めます。
 - **使う場面**: screenshot、design image、既存 UI をもとに変更したいとき。
 - **成果物**: 実装前の design brief、新規画面や大きな構成変更の視覚的なワイヤーフレーム、必要に応じたモックアップ、維持すべき見た目のルール。
-- **注意点**: 新規画面や大きな構成変更では、視覚案の提示・修正・承認後に実装へ進みます。小さな修正や承認済みの方向内の調整は再承認を必須にしません。実装そのものではなく、デザイン判断を安定させるための skill です。詳細は[実装前の視覚確認](../skills/frontend-design-brief/SKILL.md#visual-review-before-implementation)を参照してください。
+- **注意点**: 新規画面の作成や大きな構成変更では、視覚案を示してから、返事を待たずに実装へ進みます。小さな修正や既に決まった方向に沿った調整では、視覚案を省略できます。実装そのものではなく、デザイン判断を安定させるための skill です。詳細は[実装前の視覚案の提示](../skills/frontend-design-brief/SKILL.md#visual-proposal-before-implementation)を参照してください。
 
 ### implementation-researcher
 
