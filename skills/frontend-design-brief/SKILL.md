@@ -1,28 +1,37 @@
 ---
 name: frontend-design-brief
-description: Use when Codex needs to clarify, evaluate, or preserve frontend design direction before implementing or modifying browser-based or embedded web UIs, including websites, web apps, Electron, Tauri, WebView-based desktop apps, VS Code webviews, dashboards, local tools, and other HTML/CSS/JS-rendered interfaces. Trigger when the user provides generated images, screenshots, existing UI, asks for design changes, asks to redesign part or all of a frontend, or wants implementation rules that keep visual design consistent.
+description: Clarify and preserve design direction for browser-based or embedded web UI when a request changes its appearance, layout, or interaction, or supplies visual references. Use for websites, apps, dashboards, Electron, Tauri, and webviews; skip when a narrow behavior change has no design decisions.
 ---
 
 # Frontend Design Brief
 
-Use this skill to turn vague frontend design intent into an explicit design brief before implementation, then keep the implementation aligned with that brief.
+Turn the user's UI intent and the existing product context into a small set of decisions that can guide implementation. Use this skill for design interpretation and scope. Use `frontend-skill` for composition and implementation when visual quality matters.
 
-This skill owns design clarification and brief creation. When implementation begins, use this brief alongside `frontend-skill` for visual composition, imagery, hierarchy, and motion.
+## Start From Evidence
 
-## Core Rule
+- Identify the surface, its users and main task, the requested change, and what must remain consistent.
+- Inspect the current rendered UI when available. Note layout, information density, components, tokens, interaction patterns, and constraints such as window size or host chrome. Read relevant code only to resolve design and implementation decisions.
+- Treat screenshots and mockups as references. Separate details the user explicitly requested from incidental styling in the image. A generated image does not by itself approve a redesign.
+- Identify the smallest scope that achieves the request: a component, feature area, page, or product-wide direction. Do not extend a local change into an unrelated redesign.
 
-Before non-trivial frontend design work, clarify the design direction. Ask 1-3 focused questions only when an unresolved choice materially affects the result and cannot be inferred from the request or existing UI. A clear written direction removes the need for clarification questions; new screens and substantial layout or navigation changes still need the visual proposal below.
+## Resolve Decisions
 
-## Workflow
+Ask only when an unresolved choice would materially change the result and cannot be inferred from the request, reference, or existing UI. Bundle up to three focused questions and give concrete options when useful. If the user delegates the choice, make a recommendation and proceed to the visual proposal when it applies. Neither the brief nor the visual proposal requires approval; for new screens and substantial layout or navigation changes, show the concrete visual proposal below and continue.
 
-1. Identify the design source: generated image, screenshot, existing UI, written direction, or requested redesign.
-2. If images are provided, analyze them before proposing a direction.
-3. If modifying existing UI, determine the intended scope: small, medium, or large.
-4. Ask scope-appropriate questions only when needed.
-5. Produce a concise design brief.
-6. For new screens or substantial layout or navigation changes, present a visual wireframe, then implement the proposed UI without waiting for approval.
-7. During implementation, preserve the chosen visual direction and brief.
-8. After frontend changes, verify the rendered UI with Browser or Playwright whenever the project can be run locally.
+Useful decisions include the intended audience and task, what content or interactions have priority, whether to preserve an existing visual system, how closely to follow a reference, and the scope of a redesign. Use [question patterns](references/question-patterns.md) only when a question is actually needed. Use [design vocabulary](references/design-vocabulary.md) when a style label helps communicate a decision; describe its visible effect in plain language.
+
+## Working Brief
+
+Record the direction concisely in the conversation, scaled to the work. A narrow edit may need one or two sentences. For larger work, cover:
+
+- Goal, target surface, and scope.
+- What to preserve and what to change.
+- Visual hierarchy, density, typography, color, imagery, and component direction where relevant.
+- Primary user flow and meaningful UI states.
+- Viewport, resizing, accessibility, content, and platform constraints.
+- How the rendered result will be checked.
+
+Keep the brief in chat as a working decision aid. Distinguish what the user specified from what you chose, and align it with the visual proposal. Revise it when the user changes direction or the implementation reveals a concrete constraint.
 
 ## Visual Proposal Before Implementation
 
@@ -33,63 +42,8 @@ Before non-trivial frontend design work, clarify the design direction. Ask 1-3 f
 - Present the preview with a short explanation of the main layout decisions and the reasons for them. Check it yourself against the main task, hierarchy, and constraints, fix the problems you find, and proceed to implementation. If the user asks for changes while you work, apply them. If a visual preview cannot be shown, describe the limitation and the chosen layout in text and proceed. Wait for an answer only when the user explicitly asks to review the design first.
 - Reuse a mockup or wireframe the user supplied for implementation when it covers the affected layout and flow. If implementation reveals a need to change the proposed structure or flow materially, show the updated proposal with the reason and continue. Ask first only when the change would depart substantially from a design the user specified.
 
-## Image-Based Direction
+## During Implementation
 
-When the user provides or references an image from `gpt-image-2.0`, Codex app image generation, screenshots, mockups, or other visual references:
+Use the brief with the project's existing components, tokens, and interaction patterns. For substantial UI work, read [implementation rules](references/implementation-rules.md). Apply `frontend-skill` when the task needs composition, imagery, content hierarchy, or motion decisions. Preserve the requested scope and explain material deviations.
 
-- Analyze layout, composition, color, typography, spacing, surface treatment, visual density, component shape, imagery, and mood.
-- Name the apparent design styles with established design vocabulary.
-- Ask how closely to follow those styles only when the user's intent is unclear.
-- Do not treat a reference image as a request to redesign everything it shows; reuse a design supplied for implementation under the visual proposal rule.
-
-Read `references/design-vocabulary.md` when style labels or design terminology would help.
-
-## Existing UI Modification
-
-When modifying an existing UI, infer the intended scope from the request and choose the smallest scope that achieves it. Ask only when the choice would materially change the result.
-
-Classify scope:
-
-- Small: one component, one section, one visual rule, or a narrow UI issue.
-- Medium: multiple related components, shared layout, design system alignment, or one feature area.
-- Large: whole-page redesign, app-wide direction change, brand-level visual change, or major style shift.
-
-Read `references/question-patterns.md` for scope-specific questions.
-
-## Embedded Web UI
-
-For Electron, Tauri, WebView, VS Code webviews, and similar embedded web UI:
-
-- Treat the UI as an app surface, not a marketing page.
-- Respect fixed, minimum, and resizable window constraints.
-- Account for title bars, sidebars, status bars, native menus, and app chrome.
-- Prefer dense, durable, repeat-use interfaces over oversized landing-page composition.
-- Check resize behavior, scroll regions, focus states, and modal positioning.
-
-## Implementation Rules
-
-During implementation:
-
-- Follow the design brief.
-- Prefer existing project design patterns, components, tokens, and layout primitives.
-- Avoid unrelated redesigns.
-- Keep typography, spacing, color, component shape, density, and hierarchy coherent.
-- Prevent text overflow, layout shifts, and incoherent overlap.
-- Use visual assets when the experience needs product, place, object, game, or visual identity context.
-- Verify rendered output after frontend changes when possible.
-
-Read `references/implementation-rules.md` before substantial implementation work.
-
-## Design Brief Output
-
-After clarification, produce a short design brief with:
-
-- Scope
-- Target surface
-- Design direction, distinguishing what the user specified from what Codex chose
-- Visual vocabulary
-- Layout rules
-- Component rules
-- Color and typography direction
-- Constraints
-- Verification plan
+After changes, run and inspect the rendered UI when possible. Check the main task and relevant states at sizes appropriate to the surface. If rendering cannot be inspected, report the specific visual risk that remains.

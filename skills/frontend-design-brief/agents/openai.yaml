@@ -1,4 +1,4 @@
 interface:
   display_name: "Frontend Design Brief"
-  short_description: "Clarify frontend design before coding"
-  default_prompt: "Use this skill to clarify frontend design direction, ask scope-appropriate questions, and keep implementation aligned with the brief."
+  short_description: "Clarify UI design direction and scope"
+  default_prompt: "Use this skill to interpret the requested UI change, resolve material design decisions, and keep implementation aligned with a concise working brief."

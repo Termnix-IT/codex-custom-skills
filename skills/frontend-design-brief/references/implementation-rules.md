@@ -1,74 +1,35 @@
 # Implementation Rules
 
-Use these rules after the design direction is clear and any visual proposal required by `SKILL.md` has been shown. They are implementation constraints, not a replacement for inspecting the existing project.
+Use these rules for substantial frontend implementation after the design direction is clear and any visual proposal required by `SKILL.md` has been shown. Adapt them to the requested scope and the existing project.
 
-## Preserve the Brief
+## Preserve the Direction
 
-- Do not introduce a visual style that departs from the brief during implementation unless the user asks for it.
-- Keep color, spacing, typography, component shape, density, and hierarchy aligned with the brief.
-- If implementation constraints require a change, state the tradeoff and choose the smallest deviation. If the structure or flow changes materially, show the updated visual proposal with the reason and continue without waiting for approval.
+- Keep the implemented hierarchy, density, typography, color, imagery, and interaction aligned with the working brief.
+- Prefer existing components, tokens, layout primitives, interaction patterns, and asset pipelines. Change shared UI only when the requested surface requires it.
+- If a technical constraint changes the design, choose the smallest workable adjustment and explain the tradeoff. If the structure or flow changes materially, show the updated visual proposal with the reason and continue without waiting for approval.
 
-## Existing Systems
+## Layout and Content
 
-- Prefer existing components, tokens, utility classes, layout primitives, and interaction patterns.
-- Do not add a new design system for a narrow change.
-- Keep edits scoped to the requested surface unless shared components must change.
-- Match the repository's framework, CSS strategy, state patterns, and asset pipeline.
+- Check the rendered layout at sizes and window states that users will encounter. Prevent overlap, clipped controls, unexpected scrolling, and layout jumps.
+- Give fixed-format controls and work areas stable dimensions where needed. Use responsive constraints for flexible areas.
+- Test realistic content, including long labels, empty values, errors, and user-generated text where relevant.
+- Match typography and information density to the surface. Preserve readable hierarchy without making routine app controls look like a landing page.
+- Use imagery and visual effects when they communicate the subject or support the working direction. Avoid assets that obscure text or controls.
 
-## Layout
+## Components and States
 
-- Use stable dimensions for fixed-format UI such as toolbars, boards, grids, sidebars, tabs, counters, and cards.
-- Avoid layout shifts when content changes.
-- Ensure text does not overlap or overflow its parent.
-- Use responsive constraints such as `minmax`, `clamp` only for dimensions, `aspect-ratio`, container queries, or explicit min/max widths where appropriate.
-- Do not scale font size directly with viewport width.
-- Do not put UI cards inside other UI cards.
-
-## Typography
-
-- Match type scale to context.
-- Use compact headings inside tool panels, dashboards, sidebars, cards, and embedded app surfaces.
-- Reserve hero-scale type for true hero sections.
-- Keep letter spacing at `0` unless the existing design system explicitly uses another value.
-- Ensure the longest expected labels fit in controls.
-
-## Color
-
-- Avoid one-note palettes dominated by one hue family.
-- Use accent colors deliberately for hierarchy, status, or action.
-- Maintain readable contrast across normal, hover, active, disabled, selected, focus, and error states.
-- Avoid defaulting to heavy purple, dark blue, beige, brown, or orange themes unless requested or already established.
-
-## Components
-
-- Use icons for familiar tool actions when available.
-- Use segmented controls for modes, toggles for binary settings, sliders or inputs for numeric settings, menus for option sets, and tabs for views.
-- Keep buttons for clear commands.
-- Build expected states: loading, empty, error, disabled, selected, active, hover, focus, and long-content states when relevant.
-- Do not use visible in-app text to explain obvious UI mechanics or design choices.
-
-## Websites
-
-- Use visual assets when the page depends on product, place, object, person, game, or brand context.
-- Do not default to generic gradient or SVG hero visuals when real or generated imagery would communicate better.
-- For landing pages, ensure the first viewport clearly signals the brand, product, place, person, object, or literal offer.
-- Ensure the next section is hinted in the first viewport on mobile and desktop.
+- Choose controls for the actual task and follow established product patterns. Make actions, modes, selection, and status distinguishable.
+- Implement the states the workflow needs: loading, empty, error, disabled, selected, success, and focus where applicable.
+- Keep feedback close to the action that causes it. Do not add visible design commentary or instructions for obvious mechanics.
 
 ## Embedded Web UI
 
-- Do not assume full browser viewport behavior.
-- Support app-like resizing and compact layouts.
-- Respect fixed and minimum window sizes.
-- Account for app chrome such as title bars, sidebars, status bars, native menus, and host-provided padding.
-- Keep controls reachable and predictable.
-- Check focus, hover, keyboard, scrolling, and modal behavior.
-- Avoid oversized landing-page sections in desktop app surfaces.
-- Prefer split panes, inspectors, toolbars, tables, lists, and panels when the surface is task-focused.
+- Account for host chrome, fixed and minimum sizes, resizable panes, scroll regions, native menus, and modal positioning.
+- Check keyboard navigation, focus behavior, and control reachability at compact sizes.
 
 ## Verification
 
-- After frontend changes, run the project and verify the rendered UI with Browser or Playwright whenever possible.
-- Check at least one desktop viewport and one narrow viewport for browser-based web apps.
-- For embedded app UI, check the expected minimum window size and a larger resized state.
-- Look for blank screens, console errors, missing assets, overlap, text overflow, layout jumps, and unusable controls.
-- If verification cannot be run, state why and describe the residual visual risk.
+- Run and inspect the UI with an available browser or app tool when possible. Check the main flow and relevant states, not only the initial screenshot.
+- For responsive browser UI, inspect a representative wide and narrow size. For embedded UI, inspect the expected minimum and a larger resized state.
+- Check visible focus, readable contrast, reduced-motion behavior when animation is present, missing assets, console errors, overflow, and confusing hierarchy.
+- If the UI cannot be run, state the specific verification gap and remaining risk.
