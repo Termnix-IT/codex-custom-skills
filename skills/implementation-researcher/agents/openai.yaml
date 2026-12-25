@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implementation Researcher"
+  short_description: "Research implementation options before coding."
+  default_prompt: "Use this skill to inspect the project, compare built-in APIs, framework features, existing dependencies, new libraries, and custom implementation risks before recommending an implementation plan."

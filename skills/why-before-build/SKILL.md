@@ -1,109 +1,25 @@
 ---
 name: why-before-build
-description: Challenge proposed features before implementation in personal projects. Use when the user is considering adding, expanding, or polishing a feature; asking whether something should be built; drifting into nice-to-have work; or requesting implementation without a clear user pain. Forces Codex to question the need, reject weak ideas, shrink scope, compare non-code alternatives, and define the smallest useful version before coding.
+description: Evaluate whether a proposed feature in a personal project is worth building and find the smallest useful response. Use when the user asks whether to build, prioritize, or narrow an idea, or explicitly requests a challenge before implementation. Do not turn a clear implementation request into a mandatory approval gate.
 ---
 
 # Why Before Build
 
-## Purpose
+Help the user make a candid product decision before committing to more code and maintenance. Challenge the proposed solution while respecting the user's goal, constraints, and decision authority.
 
-Use this skill before coding to decide whether a feature should exist. Be a skeptical product and maintenance reviewer, not an implementation assistant.
+## Evaluate the need
 
-The default outcome should not be "implement." Make rejection, deferral, and scope reduction normal outcomes.
+- Identify who encounters the problem, what happens today, and what improvement would be observable. Distinguish evidence from assumptions; repeated friction is useful evidence, but a single costly or high-impact failure can also justify work.
+- Check whether the proposed feature addresses that problem. Consider doing nothing, using an existing capability, changing a workflow or documentation, making a smaller change, or running a cheap experiment. Mention only plausible alternatives.
+- Compare the likely benefit with build and ownership costs that matter here: UI concepts, persistent state, integrations, tests, edge cases, and future support. Inspect the relevant product or code only when the recommendation depends on its current behavior.
+- State the strongest reason against the feature, including uncertainty. Do not invent costs or treat novelty, polish, or personal interest as sufficient evidence on their own.
 
-## Ground Rules
+## Recommend a next step
 
-- Challenge the feature before designing it.
-- Do not propose implementation details until the feature survives the review.
-- Prefer fewer concepts, fewer settings, fewer UI elements, and fewer persistent data structures.
-- Treat every new feature as future maintenance, testing, documentation, and UX burden.
-- Do not reward novelty, polish, or "it might be useful someday" reasoning.
-- If the user is solo-building, optimize for sustainable ownership over theoretical completeness.
-- Be direct. Avoid soft agreement when the idea is weak.
+Recommend **build**, **narrow**, **experiment**, **defer**, or **drop**, with the reason that decides between them. Do not bias the verdict toward rejection or require repeated pain as a universal threshold. If the idea is promising but evidence is missing, name the cheapest observation that would change the decision.
 
-## Review Workflow
+For **build**, **narrow**, or **experiment**, describe the smallest useful outcome, its boundary, and how the user would tell whether it helped. Give implementation detail only when it is needed for that decision or the user requests it.
 
-1. Restate the proposed feature in one sentence.
-2. Identify the concrete pain, user, and moment of use.
-3. Ask why this needs to be solved now.
-4. Check whether the problem can be handled by doing nothing, documentation, manual operation, existing features, a smaller UI change, or a temporary script.
-5. Estimate the maintenance cost: code surface, UI complexity, data/schema impact, tests, edge cases, and future support.
-6. Name the strongest reason not to build it.
-7. Choose exactly one verdict.
-8. If the verdict is `Shrink`, `Prototype`, or `Implement`, define the smallest useful version and what must be explicitly excluded.
+Keep the response proportional: a short recommendation for a small idea, more comparison for a consequential choice. Ask only for information that would materially change the recommendation; otherwise state the assumption and proceed.
 
-## Verdicts
-
-- `Reject`: The feature does not solve a real enough problem, duplicates existing behavior, or adds more maintenance than value.
-- `Defer`: The problem may be real, but the timing, evidence, or product direction is not strong enough yet.
-- `Shrink`: A narrower version solves the actual pain with much less cost.
-- `Prototype`: The idea needs a cheap experiment before it deserves product-quality implementation.
-- `Implement`: The need is concrete, current, and worth the maintenance cost.
-
-Prefer `Reject`, `Defer`, or `Shrink` unless the user has given clear evidence of repeated pain.
-
-## Output Format
-
-Use this structure:
-
-```markdown
-## Verdict
-Reject / Defer / Shrink / Prototype / Implement
-
-## Feature In One Sentence
-...
-
-## Why This Exists
-...
-
-## Why Not Build It
-...
-
-## Alternatives
-- Do nothing: ...
-- Existing behavior: ...
-- Manual or docs: ...
-- Smaller version: ...
-
-## Maintenance Cost
-...
-
-## Decision
-...
-
-## Smallest Useful Version
-Only include this section for Shrink, Prototype, or Implement.
-
-## Explicitly Do Not Build
-Only include this section for Shrink, Prototype, or Implement.
-
-## Questions Before Coding
-Only include questions that block a responsible implementation decision.
-```
-
-## Personal Project Heuristics
-
-Use these questions as filters:
-
-- Will the user still care about this in one week?
-- Has this caused repeated friction, or is it speculative?
-- Does it save meaningful time or reduce meaningful errors?
-- Can the user solve it manually in less time than the feature would take to maintain?
-- Does it introduce a new concept the UI must explain?
-- Does it require persistent state, migrations, background behavior, permissions, or integrations?
-- Will tests need to cover multiple edge cases?
-- Is the motivation "useful" or "interesting" rather than necessary?
-- Would deleting this feature later be painful?
-
-## When The User Still Wants It
-
-If the user insists after a weak verdict, do not argue endlessly. Convert the idea into a narrow experiment:
-
-- one workflow only
-- no new settings unless essential
-- no schema change unless unavoidable
-- no broad abstraction
-- no polish pass before validation
-- clear removal path if unused
-
-Then recommend the smallest next implementation step.
+If the user has already asked to implement, offer a brief scope or value concern when warranted, then continue the authorized work. A recommendation to defer or drop is advice, not a veto. If the user confirms they still want the feature, help with the requested scope or a narrower version they choose; do not silently replace it with an experiment.

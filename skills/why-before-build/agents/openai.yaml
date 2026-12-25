@@ -1,4 +1,4 @@
 interface:
   display_name: "Why Before Build"
-  short_description: "Challenge feature ideas before coding."
-  default_prompt: "Challenge this feature idea before implementation. Decide whether to reject, defer, shrink, prototype, or implement it, and define the smallest useful version only if it survives."
+  short_description: "Decide whether a feature is worth building."
+  default_prompt: "Evaluate this feature idea against the problem it solves, plausible alternatives, and maintenance cost. Recommend whether to build, narrow, experiment, defer, or drop it, and explain the smallest useful next step."

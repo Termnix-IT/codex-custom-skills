@@ -12,7 +12,7 @@
 | `feature-dev` | 非自明な機能開発を、調査、設計比較、実装、検証、要約まで一貫して進めます。 | `skills/feature-dev/` |
 | `frontend-design-brief` | frontend の設計方向を整理し、新規画面や大きな構成変更ではワイヤーフレームを示してから、返事を待たずに実装へ進みます。 | `skills/frontend-design-brief/` |
 | `implementation-researcher` | 実装前に built-in API、既存依存、新規 library、自作実装のリスクを比較して方針を決めます。 | `skills/implementation-researcher/` |
-| `why-before-build` | personal project で機能追加前に、本当に作るべきか、最小範囲は何かを検討します。 | `skills/why-before-build/` |
+| `why-before-build` | personal project の機能案について、必要性、代替案、維持コストから次の一手を検討します。 | `skills/why-before-build/` |
 | `personal-dev-knowledge` | AIを活用した個人開発の判断・理由・結果を固定の知識フォルダへ保存し、検索して再利用します。 | `skills/personal-dev-knowledge/` |
 | `video-edit` | 提供素材に合う演出と制作方式を選び、音付きの短いプレビューを確認して動画を制作します。 | `skills/video-edit/` |
 | `game-development` | エンジン共通で、企画・体験設計から実装、プレイテスト、配布用ビルドまで必要な工程を進めます。 | `skills/game-development/` |
@@ -60,10 +60,10 @@
 
 ### why-before-build
 
-- **目的**: personal project で、作る前に必要性と最小 scope を確認します。
-- **使う場面**: nice-to-have な機能、拡張、polish を追加しそうなとき。
-- **成果物**: 作るべきかの判断、縮小案、non-code 代替案、最小実装範囲。
-- **注意点**: user pain が弱い場合は、実装しない判断も含めて提案します。
+- **目的**: personal project の機能案を、解決する問題と維持コストに照らして判断します。
+- **使う場面**: 機能を作るべきか、優先すべきか、範囲を絞るべきかを相談するとき。
+- **成果物**: 作る・縮小する・試す・延期する・見送るという判断と、その理由や最小限の次の一手。
+- **注意点**: 明確な実装依頼を止める承認ゲートにはしません。懸念があれば短く伝え、依頼された作業を進めます。
 
 ### video-edit
 
